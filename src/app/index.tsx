@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -15,6 +15,7 @@ export default function MerkzettelScreen() {
   const [meldung, setMeldung] = useState('');
 
   const aufsWidget = () => {
+    Keyboard.dismiss();
     const stand = new Date().toLocaleString('de-DE', {
       day: '2-digit',
       month: '2-digit',
@@ -27,31 +28,41 @@ export default function MerkzettelScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="title">Merkzettel</ThemedText>
-        <ThemedText>Text eintippen und aufs Widget schicken.</ThemedText>
-        <TextInput
-          value={text}
-          onChangeText={setText}
-          placeholder="Woran musst du denken?"
-          placeholderTextColor={theme.textSecondary}
-          multiline
-          style={[styles.eingabe, { color: theme.text, backgroundColor: theme.backgroundElement }]}
-        />
-        <Pressable
-          onPress={aufsWidget}
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.knopf, pressed && styles.gedrueckt]}>
-          <ThemedText style={styles.knopfText}>Aufs Widget</ThemedText>
-        </Pressable>
-        {meldung ? <ThemedText type="small">{meldung}</ThemedText> : null}
-      </SafeAreaView>
+      {/* Tippen neben das Textfeld schließt die Tastatur */}
+      <Pressable style={styles.flaeche} onPress={Keyboard.dismiss} accessible={false}>
+        <SafeAreaView style={styles.safeArea}>
+          <ThemedText type="title">Merkzettel</ThemedText>
+          <ThemedText>Text eintippen und aufs Widget schicken.</ThemedText>
+          <TextInput
+            value={text}
+            onChangeText={setText}
+            placeholder="Woran musst du denken?"
+            placeholderTextColor={theme.textSecondary}
+            multiline
+            returnKeyType="done"
+            submitBehavior="blurAndSubmit"
+            style={[styles.eingabe, { color: theme.text, backgroundColor: theme.backgroundElement }]}
+          />
+          <Pressable
+            onPress={aufsWidget}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.knopf, pressed && styles.gedrueckt]}>
+            <ThemedText style={styles.knopfText}>Aufs Widget</ThemedText>
+          </Pressable>
+          {meldung ? <ThemedText type="small">{meldung}</ThemedText> : null}
+        </SafeAreaView>
+      </Pressable>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  flaeche: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'center',
