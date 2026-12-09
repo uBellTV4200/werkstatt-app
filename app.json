@@ -2,7 +2,7 @@
   "expo": {
     "name": "Werkstatt",
     "slug": "werkstatt-app",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "werkstatt",
@@ -10,7 +10,12 @@
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "de.felix420a.werkstatt",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Fotos aus dem Cockpit direkt mit der Kamera aufnehmen, zum Beispiel für Störungen und Typenschilder.",
+        "NSPhotoLibraryUsageDescription": "Fotos aus der Mediathek im Cockpit hochladen.",
+        "NSMicrophoneUsageDescription": "Sprachnachrichten im Cockpit aufnehmen."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -47,8 +52,23 @@
                 "supportedFamilies": ["systemSmall", "systemMedium", "accessoryRectangular"],
                 "initialLayout": "./src/widgets/merkzettel.tsx"
               }
+            },
+            {
+              "name": "Heute",
+              "displayName": "Heute",
+              "description": "Störungen, Fristen und Aufgaben aus dem Cockpit",
+              "ios": {
+                "supportedFamilies": ["systemSmall", "systemMedium", "accessoryRectangular"],
+                "initialLayout": "./src/widgets/heute.tsx"
+              }
             }
           ]
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Face ID schützt das Cockpit in der App."
         }
       ]
     ],
